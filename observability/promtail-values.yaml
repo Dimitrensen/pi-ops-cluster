@@ -1,4 +1,4 @@
-# DaemonSet on the three k3s nodes. Does not run on pi-hole.
+# DaemonSet on the three k3s nodes. Does not run on the Pi Zero.
 # Journal scrape is ssh.service only (Accepted / Failed publickey).
 # Host journals live in /run/log/journal (volatile); /var/log/journal is empty.
 config:

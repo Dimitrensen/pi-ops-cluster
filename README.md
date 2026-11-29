@@ -42,7 +42,7 @@ ansible-playbook site.yml
 
 ## Sibling projects (this repo may refer to them)
 
-- **lab-tools** (local only) — sudoers, pi-hole NTP, dedicated SSH key, `hailo-genai.service`, Ansible MCP.
+- **lab-tools** (local only) — sudoers, Pi Zero NTP, dedicated SSH key, `hailo-genai.service`, Ansible MCP.
 - **slate-mcp** (https://github.com/Dimitrensen/slate-mcp) — shared blackboard MCP on `pi-cluster`. Independent repo. This cluster can use Slate; Slate must not depend on this repo.
 
 Next after this baseline: MLflow, Kubeflow, an MLOps pipeline. Samsung laptop is available and not in GitOps yet.
