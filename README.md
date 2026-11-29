@@ -26,7 +26,7 @@ Remote access is Tailscale MagicDNS (`*.tail021710.ts.net`).
 | Thing | URL / port |
 |---|---|
 | Grafana | http://pi-cluster.tail021710.ts.net:30300 |
-| asset temperature | Grafana → Lab → **asset temperature** (ai-pi green, samsung yellow; ai-pi alert at 70 °C for 2 minutes) |
+| asset temperature | Grafana → Lab → **asset temperature** (pironman, argo-pi, ai-pi, pi-zero, samsung; alert at 70 °C for 2 minutes on any of them) |
 | SSH logins | Grafana → Lab → **SSH logins**. Promtail ships `ssh.service` journal from the three k3s nodes. |
 | Loki | Grafana Explore → Loki. Promtail on the three k3s nodes ships pod logs and SSH journal. |
 

@@ -68,7 +68,7 @@ dashboards:
           "refresh": "30s",
           "schemaVersion": 39,
           "time": { "from": "now-6h", "to": "now" },
-          "description": "CPU temperature for ai-pi (Hailo node) and samsung (host node_exporter, not k3s). Green is ai-pi, yellow is samsung.",
+          "description": "CPU temperature. pironman blue, argo-pi purple, ai-pi green, pi-zero orange, samsung yellow. Alert at 70C for 2 minutes on any of these.",
           "panels": [
             {
               "id": 1,
@@ -90,9 +90,27 @@ dashboards:
                 },
                 "overrides": [
                   {
+                    "matcher": { "id": "byName", "options": "pironman" },
+                    "properties": [
+                      { "id": "color", "value": { "mode": "fixed", "fixedColor": "blue" } }
+                    ]
+                  },
+                  {
+                    "matcher": { "id": "byName", "options": "argo-pi" },
+                    "properties": [
+                      { "id": "color", "value": { "mode": "fixed", "fixedColor": "purple" } }
+                    ]
+                  },
+                  {
                     "matcher": { "id": "byName", "options": "ai-pi" },
                     "properties": [
                       { "id": "color", "value": { "mode": "fixed", "fixedColor": "green" } }
+                    ]
+                  },
+                  {
+                    "matcher": { "id": "byName", "options": "pi-zero" },
+                    "properties": [
+                      { "id": "color", "value": { "mode": "fixed", "fixedColor": "orange" } }
                     ]
                   },
                   {
@@ -106,13 +124,34 @@ dashboards:
               "targets": [
                 {
                   "refId": "A",
+                  "expr": "node_thermal_zone_temp{node=\"pi-cluster\",type=\"cpu-thermal\"}",
+                  "legendFormat": "pironman",
+                  "range": true,
+                  "datasource": { "type": "prometheus", "uid": "prometheus" }
+                },
+                {
+                  "refId": "B",
+                  "expr": "node_thermal_zone_temp{node=\"argo-pi\",type=\"cpu-thermal\"}",
+                  "legendFormat": "argo-pi",
+                  "range": true,
+                  "datasource": { "type": "prometheus", "uid": "prometheus" }
+                },
+                {
+                  "refId": "C",
                   "expr": "node_thermal_zone_temp{node=\"ai-pi\",type=\"cpu-thermal\"}",
                   "legendFormat": "ai-pi",
                   "range": true,
                   "datasource": { "type": "prometheus", "uid": "prometheus" }
                 },
                 {
-                  "refId": "B",
+                  "refId": "D",
+                  "expr": "node_thermal_zone_temp{node=\"pi-hole\",type=\"cpu-thermal\"}",
+                  "legendFormat": "pi-zero",
+                  "range": true,
+                  "datasource": { "type": "prometheus", "uid": "prometheus" }
+                },
+                {
+                  "refId": "E",
                   "expr": "node_thermal_zone_temp{node=\"samsung\",type=\"x86_pkg_temp\"}",
                   "legendFormat": "samsung",
                   "range": true,
@@ -123,8 +162,78 @@ dashboards:
             {
               "id": 2,
               "type": "gauge",
-              "title": "ai-pi CPU now",
+              "title": "pironman CPU now",
               "gridPos": { "h": 7, "w": 8, "x": 0, "y": 10 },
+              "datasource": { "type": "prometheus", "uid": "prometheus" },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "celsius",
+                  "min": 20,
+                  "max": 100,
+                  "color": { "mode": "thresholds" },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      { "color": "green", "value": null },
+                      { "color": "yellow", "value": 60 },
+                      { "color": "red", "value": 70 }
+                    ]
+                  }
+                }
+              },
+              "options": {
+                "reduceOptions": { "calcs": ["lastNotNull"] },
+                "showThresholdMarkers": true
+              },
+              "targets": [
+                {
+                  "refId": "A",
+                  "expr": "node_thermal_zone_temp{node=\"pi-cluster\",type=\"cpu-thermal\"}",
+                  "instant": true,
+                  "datasource": { "type": "prometheus", "uid": "prometheus" }
+                }
+              ]
+            },
+            {
+              "id": 3,
+              "type": "gauge",
+              "title": "argo-pi CPU now",
+              "gridPos": { "h": 7, "w": 8, "x": 8, "y": 10 },
+              "datasource": { "type": "prometheus", "uid": "prometheus" },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "celsius",
+                  "min": 20,
+                  "max": 100,
+                  "color": { "mode": "thresholds" },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      { "color": "green", "value": null },
+                      { "color": "yellow", "value": 60 },
+                      { "color": "red", "value": 70 }
+                    ]
+                  }
+                }
+              },
+              "options": {
+                "reduceOptions": { "calcs": ["lastNotNull"] },
+                "showThresholdMarkers": true
+              },
+              "targets": [
+                {
+                  "refId": "A",
+                  "expr": "node_thermal_zone_temp{node=\"argo-pi\",type=\"cpu-thermal\"}",
+                  "instant": true,
+                  "datasource": { "type": "prometheus", "uid": "prometheus" }
+                }
+              ]
+            },
+            {
+              "id": 4,
+              "type": "gauge",
+              "title": "ai-pi CPU now",
+              "gridPos": { "h": 7, "w": 8, "x": 16, "y": 10 },
               "datasource": { "type": "prometheus", "uid": "prometheus" },
               "fieldConfig": {
                 "defaults": {
@@ -156,10 +265,45 @@ dashboards:
               ]
             },
             {
-              "id": 3,
+              "id": 5,
+              "type": "gauge",
+              "title": "pi-zero CPU now",
+              "gridPos": { "h": 7, "w": 8, "x": 4, "y": 17 },
+              "datasource": { "type": "prometheus", "uid": "prometheus" },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "celsius",
+                  "min": 20,
+                  "max": 100,
+                  "color": { "mode": "thresholds" },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      { "color": "green", "value": null },
+                      { "color": "yellow", "value": 60 },
+                      { "color": "red", "value": 70 }
+                    ]
+                  }
+                }
+              },
+              "options": {
+                "reduceOptions": { "calcs": ["lastNotNull"] },
+                "showThresholdMarkers": true
+              },
+              "targets": [
+                {
+                  "refId": "A",
+                  "expr": "node_thermal_zone_temp{node=\"pi-hole\",type=\"cpu-thermal\"}",
+                  "instant": true,
+                  "datasource": { "type": "prometheus", "uid": "prometheus" }
+                }
+              ]
+            },
+            {
+              "id": 6,
               "type": "gauge",
               "title": "samsung CPU now",
-              "gridPos": { "h": 7, "w": 8, "x": 8, "y": 10 },
+              "gridPos": { "h": 7, "w": 8, "x": 12, "y": 17 },
               "datasource": { "type": "prometheus", "uid": "prometheus" },
               "fieldConfig": {
                 "defaults": {
@@ -274,18 +418,18 @@ alerting:
     apiVersion: 1
     groups:
       - orgId: 1
-        name: ai-pi
+        name: assets
         folder: Lab
         interval: 1m
         rules:
           - uid: aipi-cpu-temp-70
-            title: ai-pi CPU temperature above 70C
+            title: CPU temperature above 70C
             condition: B
             for: 2m
             noDataState: NoData
             execErrState: Error
             annotations:
-              summary: ai-pi CPU thermal zone has been over 70C for 2 minutes
+              summary: '{{ $labels.node }} CPU thermal has been over 70C for 2 minutes'
             labels:
               severity: warning
             data:
@@ -296,7 +440,7 @@ alerting:
                 datasourceUid: prometheus
                 model:
                   editorMode: code
-                  expr: node_thermal_zone_temp{node="ai-pi",type="cpu-thermal"}
+                  expr: 'node_thermal_zone_temp{type=~"cpu-thermal|x86_pkg_temp"}'
                   instant: true
                   refId: A
               - refId: B
