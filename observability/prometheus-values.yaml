@@ -35,14 +35,21 @@ kube-state-metrics:
 nodeExporter:
   enabled: true
 
-# Pi Zero 2 W (pi-hole) sits on argo-pi eth0 at 192.168.50.10.
+# Pi Zero 2 W (hostname pi-hole) sits on argo-pi eth0 at 192.168.50.10.
 # Prometheus runs on argo-pi, so scrape the ethernet address, not Tailscale.
+# Samsung is outside k3s; scrape its host node_exporter over Tailscale.
 extraScrapeConfigs: |
   - job_name: pi-hole-node
     static_configs:
       - targets: ["192.168.50.10:9100"]
         labels:
           instance: pi-hole
+  - job_name: samsung-node
+    static_configs:
+      - targets: ["100.109.132.39:9100"]
+        labels:
+          instance: samsung
+          node: samsung
   - job_name: pi-hole-blackbox-http
     metrics_path: /probe
     params:

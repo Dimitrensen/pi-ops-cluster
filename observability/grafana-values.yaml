@@ -58,21 +58,22 @@ dashboardProviders:
 
 dashboards:
   default:
-    ai-pi-thermal:
+    asset-thermal:
       json: |
         {
-          "uid": "aipi-thermal",
-          "title": "ai-pi temperature",
-          "tags": ["ai-pi", "thermal"],
+          "uid": "asset-thermal",
+          "title": "asset temperature",
+          "tags": ["thermal", "lab"],
           "timezone": "browser",
           "refresh": "30s",
           "schemaVersion": 39,
           "time": { "from": "now-6h", "to": "now" },
+          "description": "CPU temperature for ai-pi (Hailo node) and samsung (host node_exporter, not k3s). Green is ai-pi, yellow is samsung.",
           "panels": [
             {
               "id": 1,
               "type": "timeseries",
-              "title": "ai-pi CPU temperature",
+              "title": "CPU temperature",
               "gridPos": { "h": 10, "w": 24, "x": 0, "y": 0 },
               "datasource": { "type": "prometheus", "uid": "prometheus" },
               "fieldConfig": {
@@ -80,21 +81,40 @@ dashboards:
                   "unit": "celsius",
                   "min": 20,
                   "max": 100,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      { "color": "green", "value": null },
-                      { "color": "yellow", "value": 60 },
-                      { "color": "red", "value": 70 }
+                  "custom": {
+                    "drawStyle": "line",
+                    "lineWidth": 2,
+                    "fillOpacity": 8,
+                    "spanNulls": true
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": { "id": "byName", "options": "ai-pi" },
+                    "properties": [
+                      { "id": "color", "value": { "mode": "fixed", "fixedColor": "green" } }
+                    ]
+                  },
+                  {
+                    "matcher": { "id": "byName", "options": "samsung" },
+                    "properties": [
+                      { "id": "color", "value": { "mode": "fixed", "fixedColor": "yellow" } }
                     ]
                   }
-                }
+                ]
               },
               "targets": [
                 {
                   "refId": "A",
                   "expr": "node_thermal_zone_temp{node=\"ai-pi\",type=\"cpu-thermal\"}",
-                  "legendFormat": "CPU thermal",
+                  "legendFormat": "ai-pi",
+                  "range": true,
+                  "datasource": { "type": "prometheus", "uid": "prometheus" }
+                },
+                {
+                  "refId": "B",
+                  "expr": "node_thermal_zone_temp{node=\"samsung\",type=\"x86_pkg_temp\"}",
+                  "legendFormat": "samsung",
                   "range": true,
                   "datasource": { "type": "prometheus", "uid": "prometheus" }
                 }
@@ -104,13 +124,14 @@ dashboards:
               "id": 2,
               "type": "gauge",
               "title": "ai-pi CPU now",
-              "gridPos": { "h": 6, "w": 8, "x": 0, "y": 10 },
+              "gridPos": { "h": 7, "w": 8, "x": 0, "y": 10 },
               "datasource": { "type": "prometheus", "uid": "prometheus" },
               "fieldConfig": {
                 "defaults": {
                   "unit": "celsius",
                   "min": 20,
                   "max": 100,
+                  "color": { "mode": "thresholds" },
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -133,6 +154,41 @@ dashboards:
                   "datasource": { "type": "prometheus", "uid": "prometheus" }
                 }
               ]
+            },
+            {
+              "id": 3,
+              "type": "gauge",
+              "title": "samsung CPU now",
+              "gridPos": { "h": 7, "w": 8, "x": 8, "y": 10 },
+              "datasource": { "type": "prometheus", "uid": "prometheus" },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "celsius",
+                  "min": 20,
+                  "max": 100,
+                  "color": { "mode": "thresholds" },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      { "color": "green", "value": null },
+                      { "color": "yellow", "value": 60 },
+                      { "color": "red", "value": 70 }
+                    ]
+                  }
+                }
+              },
+              "options": {
+                "reduceOptions": { "calcs": ["lastNotNull"] },
+                "showThresholdMarkers": true
+              },
+              "targets": [
+                {
+                  "refId": "A",
+                  "expr": "node_thermal_zone_temp{node=\"samsung\",type=\"x86_pkg_temp\"}",
+                  "instant": true,
+                  "datasource": { "type": "prometheus", "uid": "prometheus" }
+                }
+              ]
             }
           ]
         }
@@ -146,7 +202,7 @@ dashboards:
           "refresh": "1m",
           "schemaVersion": 39,
           "time": { "from": "now-24h", "to": "now" },
-          "description": "sshd Accepted/Failed on pi-cluster, ai-pi, argo-pi. User is dimi; source IP is in the line. 100.117.94.99 and 127.0.0.1 are pi-cluster. 100.109.110.83 toshiba-laptop. 100.109.132.39 samsung.",
+          "description": "sshd Accepted/Failed on pi-cluster, ai-pi, argo-pi. User is dimi; source IP is in the line. 100.117.94.99 and 127.0.0.1 are pi-cluster. 100.109.110.83 toshiba. 100.109.132.39 samsung.",
           "panels": [
             {
               "id": 1,
