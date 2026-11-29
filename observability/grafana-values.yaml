@@ -146,7 +146,7 @@ dashboards:
           "refresh": "1m",
           "schemaVersion": 39,
           "time": { "from": "now-24h", "to": "now" },
-          "description": "sshd Accepted/Failed on pi-cluster, ai-pi, argo-pi. User is dimi; source IP is in the line. 100.117.94.99 and 127.0.0.1 are pi-cluster. 100.109.110.83 toshiba-laptop. 100.109.132.39 samsung-laptop.",
+          "description": "sshd Accepted/Failed on pi-cluster, ai-pi, argo-pi. User is dimi; source IP is in the line. 100.117.94.99 and 127.0.0.1 are pi-cluster. 100.109.110.83 toshiba-laptop. 100.109.132.39 samsung.",
           "panels": [
             {
               "id": 1,
