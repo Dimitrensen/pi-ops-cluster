@@ -1,0 +1,25 @@
+# Tracking UI + sqlite/artifacts on argo-pi. Clients (Samsung later) use
+# MLFLOW_TRACKING_URI=http://pi-cluster.tail021710.ts.net:30500
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mlflow
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: pi-cluster-gitops
+    app.kubernetes.io/component: mlops
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Dimitrensen/pi-ops-cluster.git
+    targetRevision: main
+    path: mlflow/manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: mlflow
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

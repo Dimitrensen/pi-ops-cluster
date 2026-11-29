@@ -5,3 +5,4 @@ kind: Kustomization
 # deploys Open WebUI.
 resources:
   - hailo-qwen.yaml
+  - mlflow.yaml

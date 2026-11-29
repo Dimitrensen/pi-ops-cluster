@@ -1,0 +1,15 @@
+# sqlite + artifacts. local-path is RWO and sticks the pod to argo-pi.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mlflow
+  labels:
+    app.kubernetes.io/name: mlflow
+    app.kubernetes.io/part-of: pi-cluster-gitops
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 10Gi

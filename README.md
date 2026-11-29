@@ -1,6 +1,6 @@
 # pi-ops-cluster
 
-Home lab GitOps for a three-node k3s cluster: Hailo LLM chat, Argo CD, Prometheus, Grafana, Loki, and Alertmanager.
+Home lab GitOps for a three-node k3s cluster: Hailo LLM chat, Argo CD, Prometheus, Grafana, Loki, Alertmanager, and MLflow.
 
 Host OS work (users, sudo, NTP, SSH keys, DietPi) lives in a **local** git repo, `lab-tools`, with no GitHub remote. This public repo is the Argo source of truth.
 
@@ -9,7 +9,7 @@ Host OS work (users, sudo, NTP, SSH keys, DietPi) lives in a **local** git repo,
 | Host | Role |
 |---|---|
 | `pi-cluster` | k3s control plane (Pironman 5). Grok, Slate MCP, and Ansible MCP run here. |
-| `argo-pi` | k3s worker. Prometheus, Grafana, Loki, Alertmanager. |
+| `argo-pi` | k3s worker. Prometheus, Grafana, Loki, Alertmanager, MLflow. |
 | `ai-pi` | k3s worker + Hailo-10H AI HAT. `hailo-genai.service` and Open WebUI. |
 | `pi-hole` | Pi Zero 2 W on argo-pi ethernet. Chrony NTP, node_exporter, blackbox. Not a k3s node. |
 
@@ -30,7 +30,17 @@ Remote access is Tailscale MagicDNS (`*.tail021710.ts.net`).
 | SSH logins | Grafana → Lab → **SSH logins**. Promtail ships `ssh.service` journal from the three k3s nodes. |
 | Loki | Grafana Explore → Loki. Promtail on the three k3s nodes ships pod logs and SSH journal. |
 
-Argo apps: `pi-cluster-root`, `hailo-qwen`, `observability`, `loki`, `promtail`.
+Argo apps: `pi-cluster-root`, `hailo-qwen`, `observability`, `loki`, `promtail`, `mlflow`.
+
+## MLflow
+
+Tracking UI and model registry on **argo-pi** (sqlite + 10 Gi local-path PVC).
+
+- UI: http://pi-cluster.tail021710.ts.net:30500
+- Clients set `MLFLOW_TRACKING_URI=http://pi-cluster.tail021710.ts.net:30500`
+- Argo app: `mlflow` (namespace `mlflow`)
+
+Samsung CPU jobs and a later local LLM are clients of this server, not the server itself.
 
 ## Ansible in this repo
 
@@ -45,4 +55,4 @@ ansible-playbook site.yml
 - **lab-tools** (local only) — sudoers, Pi Zero NTP, dedicated SSH key, `hailo-genai.service`, Ansible MCP.
 - **slate-mcp** (https://github.com/Dimitrensen/slate-mcp) — shared blackboard MCP on `pi-cluster`. Independent repo. This cluster can use Slate; Slate must not depend on this repo.
 
-Next after this baseline: MLflow, Kubeflow, an MLOps pipeline. Samsung laptop is available and not in GitOps yet.
+Next: a dedicated CPU model on Samsung (Open WebUI backend), then optional wiring to Orca on pironman and pi.dev on orange-pi. Full Kubeflow stays off this cluster.
