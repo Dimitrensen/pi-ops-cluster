@@ -429,7 +429,7 @@ alerting:
             noDataState: NoData
             execErrState: Error
             annotations:
-              summary: '{{ $labels.node }} CPU thermal has been over 70C for 2 minutes'
+              summary: CPU thermal has been over 70C for 2 minutes
             labels:
               severity: warning
             data:
