@@ -15,10 +15,10 @@ Host OS work (users, sudo, NTP, SSH keys, DietPi) lives in a **local** git repo,
 
 Remote access is Tailscale MagicDNS.
 
-## Chat (Hailo+Another)
+## Chat
 
-- Model: `qwen2.5-coder:1.5b` on the Hailo HAT (`hailo-ollama` on `ai-pi:8000`)
-- Model: Undecided yet, one more model living on another machine outside the K3s cluster.
+- Hailo: `qwen2.5-coder:1.5b` on the Hailo HAT (`hailo-ollama` on `ai-pi:8000`)
+- Samsung: `qwen2.5-coder:3b` Q4 on host Ollama (`samsung:11434`, outside k3s)
 - UI: Open WebUI NodePort **30081** — http://pi-cluster.tail021710.ts.net:30081
 - Argo app: `hailo-qwen` (namespace `hailo-llm`). The Argo app name stays `hailo-qwen`; the chat objects stay `open-webui`.
 
@@ -41,7 +41,7 @@ Tracking UI and model registry on **argo-pi** (sqlite + 10 Gi local-path PVC).
 - Clients set `MLFLOW_TRACKING_URI=http://pi-cluster.tail021710.ts.net:30500`
 - Argo app: `mlflow` (namespace `mlflow`)
 
-Samsung CPU jobs and a later local LLM are clients of this server, not the server itself.
+Samsung CPU jobs and the host `qwen2.5-coder:3b` are clients of this server, not the server itself. Pause the 3B when Jellyfin is transcoding.
 
 ## Ansible in this repo
 

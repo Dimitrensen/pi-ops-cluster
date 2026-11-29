@@ -7,6 +7,7 @@ ollama:
 
 ollamaUrls:
   - http://hailo-qwen.hailo-llm.svc.cluster.local:8000
+  - http://samsung-qwen.hailo-llm.svc.cluster.local:11434
 
 # Open WebUI otherwise keeps the first saved URL in its database and ignores
 # later changes to the chart URL above. False makes this chart value win on each start.
