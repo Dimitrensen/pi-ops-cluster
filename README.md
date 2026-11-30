@@ -19,6 +19,7 @@ Remote access is Tailscale MagicDNS.
 
 - Hailo: `qwen2.5-coder:1.5b` on the Hailo HAT (`hailo-ollama` on `ai-pi:8000`)
 - Samsung: `qwen2.5-coder:3b` Q4 on host Ollama (`samsung:11434`, outside k3s)
+- Embeddings: `nomic-embed-text` on ai-pi host Ollama (`ai-pi:11434`). RAG only — not a chat model.
 - UI: Open WebUI NodePort **30081** — http://pi-cluster.tail021710.ts.net:30081
 - Argo app: `hailo-qwen` (namespace `hailo-llm`). The Argo app name stays `hailo-qwen`; the chat objects stay `open-webui`.
 

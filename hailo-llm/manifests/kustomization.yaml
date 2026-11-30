@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - hailo-qwen-service.yaml
   - samsung-qwen-service.yaml
+  - ai-pi-embed-service.yaml
