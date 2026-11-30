@@ -4,4 +4,5 @@
 
 # Secret material is supplied locally or through Ansible Vault, never committed.
 group_vars/ai_pi/vault.yml
+mcp-ansible/.venv/
 

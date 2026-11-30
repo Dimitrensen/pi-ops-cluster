@@ -52,7 +52,9 @@ Public `site.yml` only deploys the discreet **healthcheck** timer to the three k
 ansible-playbook site.yml
 ```
 
+`mcp-ansible/` is the MCP server (`lab-ansible`) that wraps `ansible` / `ansible-playbook`. Check mode by default. It can run this public healthcheck playbook or host-ops playbooks from the local `lab-tools` tree.
+
 ## Sibling projects (this repo may refer to them)
 
-- **lab-tools** (local only) — sudoers, Pi Zero NTP, dedicated SSH key, `hailo-genai.service`, Ansible MCP.
+- **lab-tools** (local only) — sudoers, Pi Zero NTP, dedicated SSH key, host systemd units, inventory.
 - **slate-mcp** (https://github.com/Dimitrensen/slate-mcp) — shared blackboard MCP on `pi-cluster`. Independent repo. This cluster can use Slate; Slate must not depend on this repo.
