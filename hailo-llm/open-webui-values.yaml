@@ -37,12 +37,14 @@ extraEnvVars:
     value: "False"
   # Dedicated nomic-embed-text on ai-pi host Ollama. Keep this off ollamaUrls
   # so it does not show as a chat model.
+  # Talk to the node Tailscale IP (k3s InternalIP). The ai-pi-embed ExternalName
+  # CNAME flakes from this pod and Open WebUI drops the Knowledge file.
   - name: RAG_EMBEDDING_ENGINE
     value: "ollama"
   - name: RAG_EMBEDDING_MODEL
     value: "nomic-embed-text"
   - name: RAG_OLLAMA_BASE_URL
-    value: "http://ai-pi-embed.hailo-llm.svc.cluster.local:11434"
+    value: "http://100.116.189.22:11434"
   - name: DEFAULT_MODEL_PARAMS
     value: '{"function_calling":"legacy"}'
   - name: DEFAULT_MODEL_METADATA
