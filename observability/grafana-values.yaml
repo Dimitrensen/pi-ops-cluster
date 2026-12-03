@@ -165,7 +165,7 @@ dashboards:
                 },
                 {
                   "refId": "F",
-                  "expr": "max by (node) (node_thermal_zone_temp{node=\"orange-pi\",type=~\"cpu-thermal|soc-thermal\"})",
+                  "expr": "max by (node) (node_thermal_zone_temp{node=\"orange-pi\",type=~\"cpub_thermal_zone|cpul_thermal_zone\"})",
                   "legendFormat": "orange-pi",
                   "range": true,
                   "datasource": { "type": "prometheus", "uid": "prometheus" }
@@ -376,7 +376,7 @@ dashboards:
               "targets": [
                 {
                   "refId": "A",
-                  "expr": "max by (node) (node_thermal_zone_temp{node=\"orange-pi\",type=~\"cpu-thermal|soc-thermal\"})",
+                  "expr": "max by (node) (node_thermal_zone_temp{node=\"orange-pi\",type=~\"cpub_thermal_zone|cpul_thermal_zone\"})",
                   "instant": true,
                   "datasource": { "type": "prometheus", "uid": "prometheus" }
                 }
@@ -488,7 +488,7 @@ alerting:
                 datasourceUid: prometheus
                 model:
                   editorMode: code
-                  expr: 'node_thermal_zone_temp{type=~"cpu-thermal|soc-thermal|x86_pkg_temp"}'
+                  expr: 'node_thermal_zone_temp{type=~"cpu-thermal|soc-thermal|x86_pkg_temp|cpub_thermal_zone|cpul_thermal_zone"}'
                   instant: true
                   refId: A
               - refId: B
