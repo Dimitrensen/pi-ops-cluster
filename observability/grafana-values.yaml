@@ -68,7 +68,7 @@ dashboards:
           "refresh": "30s",
           "schemaVersion": 39,
           "time": { "from": "now-6h", "to": "now" },
-          "description": "CPU temperature. pironman blue, argo-pi purple, ai-pi green, pi-zero orange, samsung yellow. Alert at 70C for 2 minutes on any of these.",
+          "description": "CPU temperature. pironman blue, argo-pi purple, ai-pi green, pi-zero orange, samsung yellow, orange-pi cyan. Alert at 70C for 2 minutes. orange-pi is often off: lastNotNull then No data.",
           "panels": [
             {
               "id": 1,
@@ -118,6 +118,12 @@ dashboards:
                     "properties": [
                       { "id": "color", "value": { "mode": "fixed", "fixedColor": "yellow" } }
                     ]
+                  },
+                  {
+                    "matcher": { "id": "byName", "options": "orange-pi" },
+                    "properties": [
+                      { "id": "color", "value": { "mode": "fixed", "fixedColor": "semi-dark-cyan" } }
+                    ]
                   }
                 ]
               },
@@ -154,6 +160,13 @@ dashboards:
                   "refId": "E",
                   "expr": "node_thermal_zone_temp{node=\"samsung\",type=\"x86_pkg_temp\"}",
                   "legendFormat": "samsung",
+                  "range": true,
+                  "datasource": { "type": "prometheus", "uid": "prometheus" }
+                },
+                {
+                  "refId": "F",
+                  "expr": "max by (node) (node_thermal_zone_temp{node=\"orange-pi\",type=~\"cpu-thermal|soc-thermal\"})",
+                  "legendFormat": "orange-pi",
                   "range": true,
                   "datasource": { "type": "prometheus", "uid": "prometheus" }
                 }
@@ -268,7 +281,7 @@ dashboards:
               "id": 5,
               "type": "gauge",
               "title": "pi-zero CPU now",
-              "gridPos": { "h": 7, "w": 8, "x": 4, "y": 17 },
+              "gridPos": { "h": 7, "w": 8, "x": 0, "y": 17 },
               "datasource": { "type": "prometheus", "uid": "prometheus" },
               "fieldConfig": {
                 "defaults": {
@@ -303,7 +316,7 @@ dashboards:
               "id": 6,
               "type": "gauge",
               "title": "samsung CPU now",
-              "gridPos": { "h": 7, "w": 8, "x": 12, "y": 17 },
+              "gridPos": { "h": 7, "w": 8, "x": 8, "y": 17 },
               "datasource": { "type": "prometheus", "uid": "prometheus" },
               "fieldConfig": {
                 "defaults": {
@@ -333,6 +346,41 @@ dashboards:
                   "datasource": { "type": "prometheus", "uid": "prometheus" }
                 }
               ]
+            },
+            {
+              "id": 7,
+              "type": "gauge",
+              "title": "orange-pi CPU now",
+              "gridPos": { "h": 7, "w": 8, "x": 16, "y": 17 },
+              "datasource": { "type": "prometheus", "uid": "prometheus" },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "celsius",
+                  "min": 20,
+                  "max": 100,
+                  "color": { "mode": "thresholds" },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      { "color": "green", "value": null },
+                      { "color": "yellow", "value": 60 },
+                      { "color": "red", "value": 70 }
+                    ]
+                  }
+                }
+              },
+              "options": {
+                "reduceOptions": { "calcs": ["lastNotNull"] },
+                "showThresholdMarkers": true
+              },
+              "targets": [
+                {
+                  "refId": "A",
+                  "expr": "max by (node) (node_thermal_zone_temp{node=\"orange-pi\",type=~\"cpu-thermal|soc-thermal\"})",
+                  "instant": true,
+                  "datasource": { "type": "prometheus", "uid": "prometheus" }
+                }
+              ]
             }
           ]
         }
@@ -346,7 +394,7 @@ dashboards:
           "refresh": "1m",
           "schemaVersion": 39,
           "time": { "from": "now-24h", "to": "now" },
-          "description": "sshd Accepted/Failed on pi-cluster, ai-pi, argo-pi. User is dimi; source IP is in the line. 100.117.94.99 and 127.0.0.1 are pi-cluster. 100.109.110.83 toshiba. 100.109.132.39 samsung.",
+          "description": "sshd Accepted/Failed on pi-cluster, ai-pi, argo-pi. User is dimi; source IP is in the line. 100.117.94.99 and 127.0.0.1 are pi-cluster. 100.109.110.83 toshiba. 100.109.132.39 samsung. 100.72.34.67 and 192.168.1.18 orange-pi. Logins to orange-pi itself are not shipped (no Promtail on that box).",
           "panels": [
             {
               "id": 1,
@@ -440,7 +488,7 @@ alerting:
                 datasourceUid: prometheus
                 model:
                   editorMode: code
-                  expr: 'node_thermal_zone_temp{type=~"cpu-thermal|x86_pkg_temp"}'
+                  expr: 'node_thermal_zone_temp{type=~"cpu-thermal|soc-thermal|x86_pkg_temp"}'
                   instant: true
                   refId: A
               - refId: B

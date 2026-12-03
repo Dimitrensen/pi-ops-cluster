@@ -51,6 +51,12 @@ extraScrapeConfigs: |
         labels:
           instance: samsung
           node: samsung
+  - job_name: orange-pi-node
+    static_configs:
+      - targets: ["100.72.34.67:9100"]
+        labels:
+          instance: orange-pi
+          node: orange-pi
   - job_name: pi-hole-blackbox-http
     metrics_path: /probe
     params:
